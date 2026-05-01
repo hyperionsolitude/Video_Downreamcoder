@@ -8,6 +8,7 @@ import subprocess
 import sys
 import platform
 import os
+import distro
 
 def run_command(cmd, description):
     """Run a command and return success status"""
@@ -67,9 +68,13 @@ def check_system_dependencies():
         if system == "darwin":  # macOS
             print("  brew install ffmpeg wget curl")
         elif system == "linux":
-            print("  sudo apt install ffmpeg wget curl  # Ubuntu/Debian")
-            print("  sudo dnf install ffmpeg wget curl  # Fedora/RHEL")
-            print("  sudo pacman -S ffmpeg wget curl    # Arch Linux")
+            distro_name = distro.id().lower()
+            if distro_name in ("arch", "cachyos"):
+                print("  sudo pacman -S ffmpeg wget curl    # Arch Linux / CachyOS")
+            elif distro_name in ("fedora", "rhel", "centos"):
+                print("  sudo dnf install ffmpeg wget curl  # Fedora/RHEL")
+            else:
+                print("  sudo apt install ffmpeg wget curl  # Ubuntu/Debian")
         else:
             print("  Please install ffmpeg, wget, and curl using your package manager")
         

@@ -15,6 +15,7 @@ import urllib.request
 from pathlib import Path
 
 import aiohttp
+import distro
 import streamlit as st
 import yt_dlp
 from bs4 import BeautifulSoup, Tag
@@ -428,8 +429,21 @@ def stream_all_in_vlc(urls, names):
                 except Exception:
                     continue
             if not vlc_found:
-                raise Exception("VLC not found or could not start. Install with: sudo apt install vlc")
+                distro_name = distro.id().lower()
+                if distro_name in ("arch", "cachyos"):
+                    install_hint = "sudo pacman -S vlc"
+                elif distro_name in ("fedora", "rhel", "centos"):
+                    install_hint = "sudo dnf install vlc"
+                else:
+                    install_hint = "sudo apt install vlc"
+                raise Exception(f"VLC not found or could not start. Install with: {install_hint}")
     except Exception as e:
         terminal.add_line(f"VLC streaming error: {e}", "error")
         st.error(f"Failed to open VLC: {e}")
-        st.info("Make sure VLC is installed. On Linux: `sudo apt install vlc`")
+        distro_name = distro.id().lower()
+        if distro_name in ("arch", "cachyos"):
+            st.info("Make sure VLC is installed. On Linux: `sudo pacman -S vlc`")
+        elif distro_name in ("fedora", "rhel", "centos"):
+            st.info("Make sure VLC is installed. On Linux: `sudo dnf install vlc`")
+        else:
+            st.info("Make sure VLC is installed. On Linux: `sudo apt install vlc`")

@@ -167,6 +167,16 @@ def main():
         
         with col1:
             if st.button("Check System"):
+                distro_name = PLATFORM_CONFIG.get("distro", "unknown")
+                desktop_env = PLATFORM_CONFIG.get("desktop_env", "") or "unknown"
+                st.write("**Platform:**")
+                st.write(f"- OS: {PLATFORM_CONFIG['os']}")
+                st.write(f"- Distro: {distro_name}")
+                st.write(f"- Desktop Environment: {desktop_env}")
+                if PLATFORM_CONFIG.get("is_cachyos"):
+                    st.write("- CachyOS optimizations: ✓")
+                if PLATFORM_CONFIG.get("is_kde_plasma"):
+                    st.write("- KDE Plasma session detected: ✓")
                 st.write("**System Commands:**")
                 commands = ['ffmpeg', 'wget', 'curl', 'yt-dlp', 'aria2c', 'webtorrent']
                 for cmd in commands:

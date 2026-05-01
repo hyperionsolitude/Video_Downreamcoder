@@ -5,7 +5,7 @@
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey.svg)](https://github.com/hyperionsolitude/Video_Downreamcoder)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
-A powerful cross-platform web-based video download and processing application that combines YouTube downloading, direct file downloads, and hardware-accelerated video encoding in a single, intuitive interface. **Fully optimized for macOS (including Apple Silicon M1/M2/M3/M4), Ubuntu, and other Linux distributions.**
+A powerful cross-platform web-based video download and processing application that combines YouTube downloading, direct file downloads, and hardware-accelerated video encoding in a single, intuitive interface. **Fully optimized for macOS (including Apple Silicon M1/M2/M3/M4), Ubuntu, CachyOS/Arch Linux, KDE Plasma sessions, and other Linux distributions.**
 
 ## ✨ Key Features
 
@@ -186,7 +186,7 @@ pip install yt-dlp
 streamlit run streamlit_download_manager_merged.py
 ```
 
-#### Arch Linux
+#### Arch Linux / CachyOS
 ```bash
 # Install system dependencies
 sudo pacman -S --noconfirm ffmpeg wget curl python-pip python-virtualenv

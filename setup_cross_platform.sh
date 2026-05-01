@@ -1,6 +1,6 @@
 #!/bin/bash
 # Cross-platform setup script for Video Downstreamcoder
-# Supports macOS, Linux (Ubuntu/Debian, Fedora/RHEL/CentOS, Arch), and Windows
+# Supports macOS, Linux (Ubuntu/Debian, Fedora/RHEL/CentOS, Arch/CachyOS), and Windows
 
 set -euo pipefail
 
