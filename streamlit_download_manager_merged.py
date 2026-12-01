@@ -13,7 +13,6 @@ Features:
 
 # Run dependency check first (shows install instructions and st.stop() if deps missing)
 import app.deps_check  # noqa: F401
-
 from app.main_ui import main
 
 main()

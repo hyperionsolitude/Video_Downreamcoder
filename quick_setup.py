@@ -6,15 +6,13 @@ Installs dependencies and checks system requirements
 
 import subprocess
 import sys
-import platform
-import os
-import distro
 
+import distro
 def run_command(cmd, description):
     """Run a command and return success status"""
     print(f"🔧 {description}...")
     try:
-        result = subprocess.run(cmd, shell=True, check=True, capture_output=True, text=True)
+        subprocess.run(cmd, shell=True, check=True, capture_output=True, text=True)
         print(f"✅ {description} completed successfully")
         return True
     except subprocess.CalledProcessError as e:
