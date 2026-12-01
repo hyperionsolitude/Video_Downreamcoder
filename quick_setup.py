@@ -11,6 +11,7 @@ import sys
 
 import distro
 
+
 def run_command(cmd, description):
     """Run a command and return success status"""
     print(f"🔧 {description}...")
